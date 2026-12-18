@@ -212,10 +212,10 @@
         "schema": "cmo-app-meta/1",
         "id": "hub-estratificacion-cmo",
         "name": "Hub de Estratificación CMO",
-        "appVersion": "1.3.1",
+        "appVersion": "1.4.0",
         "algorithm": null,
         "status": "released",
-        "releaseDate": "2026-11-11",
+        "releaseDate": "2026-12-18",
         "clinicalReviewDate": null,
         "credits": [
             { "role": "Diseño y desarrollo digital", "name": "Dr. Ramón Morillo Verdugo" }
@@ -488,12 +488,18 @@
                 category: "infectologia",
                 description: "Herramienta de estratificación CMO para pacientes con hepatitis B y hepatitis D",
                 url: "https://ramonmorillo.github.io/cmo-vhb-vhd/"
+            },
+            {
+                name: "CMO-Enfermedades Raras",
+                category: "raras",
+                description: "Evaluación farmacéutica estructurada y validada por el profesional en pacientes con enfermedades raras",
+                url: "https://ramonmorillo.es/cmoraras/"
             }
         ];
 
-        const categoryLabels = {all:'Todas',infectologia:'Infectología',respiratorio:'Respiratorio',cardiovascular:'Cardiovascular',neurologico:'Neurología',inmunologico:'Inmunología',pediatrico:'Pediatría',oncologico:'Oncología',hematologico:'Hematología'};
+        const categoryLabels = {all:'Todas',infectologia:'Infectología',respiratorio:'Respiratorio',cardiovascular:'Cardiovascular',neurologico:'Neurología',inmunologico:'Inmunología',pediatrico:'Pediatría',oncologico:'Oncología',hematologico:'Hematología',raras:'Enfermedades raras'};
         // Submarca por herramienta (solo identidad visual; ver docs/CMO-DESIGN-SYSTEM.md §3)
-        const accents = {'CMO-VIH':'#b02a4a','CMO-Respiratorio':'#0b6f86','CMO-Riesgo Cardiovascular':'#b3261e','CMO-Esclerosis Múltiple':'#4f46a8','CMO-Migraña':'#6b3fa0','CMO-Inmunomediadas':'#8a5a00','CMO-Pediatría':'#1d7a5a','CMO-Oncohematología':'#7a2f8f','CMO-Coagulopatías':'#a0371f','CMO-VHB/VHD':'#8d6a00'};
+        const accents = {'CMO-VIH':'#b02a4a','CMO-Respiratorio':'#0b6f86','CMO-Riesgo Cardiovascular':'#b3261e','CMO-Esclerosis Múltiple':'#4f46a8','CMO-Migraña':'#6b3fa0','CMO-Inmunomediadas':'#8a5a00','CMO-Pediatría':'#1d7a5a','CMO-Oncohematología':'#7a2f8f','CMO-Coagulopatías':'#a0371f','CMO-VHB/VHD':'#8d6a00','CMO-Enfermedades Raras':'#6a3fa0'};
         const normalize = value => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
         const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         let currentFilter = 'all';
