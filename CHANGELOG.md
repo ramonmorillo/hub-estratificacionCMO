@@ -2,6 +2,9 @@
 
 Formato SemVer. Las versiones anteriores a 1.0.0 no estaban numeradas y se identifican por su commit.
 
+## 1.4.0 — 2026-12-18
+- Nueva herramienta en el catálogo: **CMO-Enfermedades Raras** (categoría «Enfermedades raras», `https://ramonmorillo.es/cmoraras/`; submarca `#6a3fa0`, la declarada por la propia herramienta). Añadida también a la tabla de la guía y a su PDF. Las 10 herramientas anteriores no cambian (verificado en `tests/hub.e2e.mjs`). `cmo-app-meta` 1.3.1 → 1.4.0, `releaseDate: "2026-12-18"` (hub, guía y aviso legal).
+
 ## 1.3.1 — 2026-11-11
 - Guía y PDF: la tabla de herramientas muestra una columna «Dirección» con `https://ramonmorillo.es/<herramienta>/` (enlace clicable), en lugar de las direcciones de github.io. `cmo-app-meta` 1.3.0 → 1.3.1.
 

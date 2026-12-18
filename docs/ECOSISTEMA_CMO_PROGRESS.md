@@ -54,3 +54,8 @@ Plantilla adicional: `cmoncologia/src/assessment.js` (modelo de campos con vario
 - **Guía de uso** publicada en el hub (`guia.html`).
 - **Pendiente del autor:** `clinicalReviewDate` y `copyright` (`null`), estado de validación clínica por herramienta (marcador `[PENDIENTE]` en la guía), validación asistencial con casos pseudonimizados reales, y verificación de los despliegues en Pages.
 - **Abierto:** falsos positivos por negación en los extractores (decisión pendiente), traducción de la interfaz de VIH más allá del informe, `confirm` nativo restante en el análisis asistido de Respiratorio.
+
+## Estado a 2026-12-18
+
+- Hub 1.4.0: añadida **CMO-Enfermedades Raras** (`ramonmorillo.es/cmoraras/`, v1.0.0 del 2026-12-18, Design System 0.3.0). Se incorpora solo al catálogo del hub; **no se ha auditado ni adaptado su motor ni su informe** desde este repositorio.
+- Pendiente del autor: `clinicalReviewDate` y `copyright` de esa herramienta (`null`), y su estado de validación clínica.

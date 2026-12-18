@@ -41,27 +41,38 @@ const state = page => page.evaluate(() => ({
 const before = await open('/tests/fixtures/index.baseline-9369b30.html');
 const after = await open('/index.html');
 
-await check('Catálogo idéntico: 10 herramientas, mismos nombres y URLs que la versión anterior', async () => {
+// Las 10 herramientas originales no cambian; 1.4.0 solo añade CMO-Enfermedades Raras al final del catálogo.
+const NEW_TOOL = 'CMO-Enfermedades Raras', NEW_URL = 'https://ramonmorillo.es/cmoraras/';
+const legacy = (st) => ({ ...st, names: st.names.filter(n => n !== NEW_TOOL), urls: st.urls.filter(u => u !== NEW_URL) });
+await check('Catálogo: las 10 herramientas originales idénticas (nombres y URLs) y CMO-Enfermedades Raras añadida al final', async () => {
   const [a, b] = [await state(before.page), await state(after.page)];
-  assert.equal(b.names.length, 10); assert.deepEqual(b.names, a.names); assert.deepEqual(b.urls, a.urls);
+  assert.equal(b.names.length, 11); assert.deepEqual(legacy(b).names, a.names); assert.deepEqual(legacy(b).urls, a.urls);
+  assert.equal(b.names.at(-1), NEW_TOOL); assert.equal(b.urls.at(-1), NEW_URL);
+  assert.equal(await after.page.getAttribute(`#artifactsGrid a[href="${NEW_URL}"]`, 'rel'), 'noopener noreferrer');
 });
 await check('Búsqueda: resultados idénticos a la versión anterior en 9 términos', async () => {
   for (const term of ['', 'vih', 'hepatitis', 'neuro', 'NEUROLOGÍA', 'riesgo', 'pediátrica', 'oncologia', 'zzz']) {
     for (const s of [before, after]) await s.page.fill('#searchInput', term);
     const [a, b] = [await state(before.page), await state(after.page)];
-    assert.deepEqual(b.names, a.names, `término "${term}"`); assert.equal(b.count, a.count, `contador "${term}"`);
+    assert.deepEqual(legacy(b).names, a.names, `término "${term}"`); assert.equal(b.count, `${b.names.filter(n => n.startsWith('CMO-')).length} de 11 herramientas`, `contador "${term}"`);
   }
   for (const s of [before, after]) await s.page.fill('#searchInput', '');
 });
 await check('Filtros por categoría: resultados idénticos a la versión anterior y aria-pressed correcto', async () => {
   const cats = await after.page.$$eval('#categories button', bs => bs.map(b => b.dataset.category));
-  assert.equal(cats.length, 9);
-  for (const c of cats) {
+  assert.equal(cats.length, 10); assert.ok(cats.includes('raras'));
+  for (const c of cats.filter(c => c !== 'raras')) {
     for (const s of [before, after]) await s.page.click(`#categories [data-category="${c}"]`);
     const [a, b] = [await state(before.page), await state(after.page)];
-    assert.deepEqual(b.names, a.names, `categoría ${c}`);
+    assert.deepEqual(legacy(b).names, a.names, `categoría ${c}`);
     assert.equal(await after.page.getAttribute(`#categories [data-category="${c}"]`, 'aria-pressed'), 'true');
   }
+});
+await check('Categoría «Enfermedades raras»: solo CMO-Enfermedades Raras', async () => {
+  await after.page.click('#categories [data-category="raras"]');
+  assert.deepEqual((await state(after.page)).names, [NEW_TOOL]);
+  assert.equal(await after.page.getAttribute('#categories [data-category="raras"]', 'aria-pressed'), 'true');
+  await after.page.click('#categories [data-category="all"]');
 });
 await check('Estado vacío accesible y contador anunciado (role=status)', async () => {
   await after.page.fill('#searchInput', 'zzz');
@@ -79,10 +90,10 @@ await check('Teclado: primer Tab = enlace de salto visible; foco con contorno �
   const o = await page.evaluate(() => parseFloat(getComputedStyle(document.activeElement).outlineWidth));
   assert.ok(o >= 3, `outline ${o}`); await ctx.close();
 });
-await check('Firma de autoría: versión 1.3.1 y fecha tomada de cmo-app-meta (nunca generada)', async () => {
+await check('Firma de autoría: versión 1.4.0 y fecha tomada de cmo-app-meta (nunca generada)', async () => {
   const t = await after.page.textContent('cmo-author-signature');
   const meta = JSON.parse(await after.page.textContent('#cmo-app-meta'));
-  assert.match(t, /Versión:?\s*1\.3\.1/); assert.match(t, /Ramón Morillo Verdugo/);
+  assert.match(t, /Versión:?\s*1\.4\.0/); assert.match(t, /Ramón Morillo Verdugo/);
   if (meta.status === 'released') {
     const [y, m, d] = meta.releaseDate.split('-');
     assert.ok(t.includes(`${d}/${m}/${y}`), 'la firma muestra releaseDate'); assert.doesNotMatch(t, /pendiente de publicación/);
