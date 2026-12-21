@@ -11,7 +11,7 @@ Fuentes: catálogo del hub (`index.html`, 11 herramientas), código de cada repo
 | Esclerosis Múltiple (`estratificacionEM`) | 28 | `assets/js/extraction-rules.js` (subcadenas) | FP conocido: «no fumador»→tabaquismo; «15 años»→<16 | **Hecho** (rama `claude/clinical-extractor-pilot`; 34 casos sintéticos, 34/34 pruebas; ver `docs/EVALUACION_EXTRACTOR.md` del repositorio) |
 | Migraña (`estratificacionmigrana/cmo-migrana-app`) | 22 | `src/local-extractor.mjs` | — | **Hecho** (rama `claude/clinical-extractor-pilot`; 34 casos sintéticos, 109/109 pruebas; ver `cmo-migrana-app/docs/EVALUACION_EXTRACTOR.md`) |
 | Inmunomediadas (`cmoinmunomediadas`) | 30 | `assets/modules/heuristic-extraction.js` | — | **Hecho** (rama `claude/clinical-extractor-pilot`; 36 casos sintéticos, 46/46 pruebas; ver `cmoinmunomediadas/docs/EVALUACION_EXTRACTOR.md`) |
-| Pediatría (`cmopediatria`) | 20 | extractor con ventana de negación de 20 caracteres | Negación frágil | Pendiente |
+| Pediatría (`cmopediatria`) | 20 | extractor con ventana de negación de 20 caracteres | Negación frágil | **Hecho** (rama `claude/clinical-extractor-pilot`; 36 casos sintéticos, 54/54 pruebas; ver `cmopediatria/docs/EVALUACION_EXTRACTOR.md`) |
 | Oncohematología (`cmoncologia`) | 26 | `src/extractor.js` (141 líneas) | — | Pendiente |
 | Coagulopatías (`cmocoagulopatias`) | n/d | `src/domain/hce.ts` (82 líneas) | Regla obligatoria: terapia avanzada → P1; pruebas (vitest) no ejecutadas por falta de `npm install` | Pendiente |
 | VHB/VHD (`cmo-vhb-vhd`) | ≈ secciones A–E | `app.js` (≈1091 líneas) | — | Pendiente |
