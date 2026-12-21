@@ -303,3 +303,11 @@ test('fármacos: formas de pretérito «se suspendió / se retiró» cuentan com
   const st = Object.fromEntries(m.entries.map(e => [e.product, e.status]));
   assert.equal(st.enalapril, 'suspended'); assert.equal(st.sertralina, 'suspended'); assert.equal(st.bisoprolol, 'active');
 });
+
+test('«HTA no controlada» es un calificativo, no una negación de HTA; «disnea: no» sí niega', async () => {
+  const {prepare, contextOf} = await import('../src/cmo-extractor-core.js');
+  const neg = t => { const doc = prepare(t, {vocabulary: []}); const i = doc.t.search(/hta|disnea/); return contextOf(doc, i, i + (doc.t.startsWith('hta', i) ? 3 : 6), {}).negated; };
+  assert.equal(neg('HTA no controlada con cifras elevadas.'), false);
+  assert.equal(neg('Disnea: no. Tos: si.'), true);
+  assert.equal(neg('HTA no, dislipemia si.'), true);
+});

@@ -15,7 +15,7 @@ export const abSource = letters => ab(letters).source;
 // Disparadores antepuestos («no presenta X», «sin X», «niega X», «se descarta X»).
 export const NEG_PRE = /(?:^|[^a-z])(no\s+(?:se\s+)?(?:ha\s+)?(?:presenta|presentan|tiene|tienen|padece|refiere|hay|existe|existen|evidencia|observa|objetiva|detecta|aprecia|asocia|constata|documenta|reconoce|precisa|requiere|toma|usa|fuma|consume|ha\s+precisado|ha\s+requerido|ha\s+tenido|ha\s+presentado)|niega(?:n)?|nego|nunca\s+(?:ha\s+)?\w+|sin(?!\s+embargo)(?:\s+(?:evidencia|signos?|datos?|antecedentes?|historia|constancia|hallazgos?)\s+de)?|ni|ausencia\s+de|carece\s+de|libre\s+de|negativ[oa]\s+para|se\s+descarta(?:n)?|descarta(?:n)?|no(?!\s+obstante))(?![a-z])/g;
 // Disparadores pospuestos («diabetes: no», «HTA descartada», «neumonía negativa»).
-export const NEG_POST = /^\s*(?::|-|\()?\s*(?:descartad[oa]s?|negativ[oa]s?|ausentes?|excluid[oa]s?|neg\b|no\b(?!\s+(?:se\s+)?(?:puede|pudo|descart)))/;
+export const NEG_POST = /^\s*(?::|-|\()?\s*(?:descartad[oa]s?|negativ[oa]s?|ausentes?|excluid[oa]s?|neg\b|no(?=\s*(?:[.,;:)\n]|$|y\b|ni\b|salvo\b|excepto\b)))/;
 // Falta de información: NO equivale a «No» (ausencia de información ≠ ausencia de enfermedad).
 export const NO_INFO = /\b(no\s+consta(?:n)?|no\s+se\s+dispone\s+de|sin\s+datos(?:\s+de)?|desconoce(?:mos)?|se\s+desconoce|no\s+(?:se\s+)?ha\s+(?:podido|sido)\s+(?:valorar|evaluar|determinar|registrar)|no\s+valorad[oa]|no\s+evaluad[oa]|no\s+disponible|pendiente\s+de\s+(?:valorar|valoracion|completar|determinar|recoger|registrar)|sin\s+informacion|no\s+aportad[oa])\b/;
 // Terminadores del alcance de una negación (conjunciones adversativas, puntuación fuerte).
