@@ -24,7 +24,7 @@ Ajustes realizados (solo interfaz; sin lógica clínica): `box-sizing` del cuadr
 - Alcance: se midió el componente con un adaptador sintético; cada herramienta lo integra en su propio flujo (pasos, cabecera, impresión) y esas integraciones **no** se han medido una a una. Los e2e por herramienta cubren el flujo, no la usabilidad.
 
 ## 3. Recomendaciones
-1. Propagar los tres ajustes a las 11 herramientas (nueva versión pinada del DS con `tools/cmo-ds-sync.mjs`, pruebas y e2e de cada una). No hecho todavía.
+1. (Hecho) Los tres ajustes se propagaron a las 10 herramientas que usan el panel común (re-sincronización del DS 0.4.0 con `tools/cmo-ds-sync.mjs`; pruebas unitarias y e2e en verde en cada una; `--check` íntegro). **Enfermedades Raras** usa su propio panel con puente local y no incorpora el componente común, por lo que no recibe estos ajustes: `[PENDIENTE: medir y, en su caso, aplicar los mismos criterios a su interfaz]`.
 2. Probar el panel con lector de pantalla real (NVDA/VoiceOver): `aria-live` presente, no verificado con tecnología asistiva.
 3. Prueba con usuarios (protocolo propuesto, `[PENDIENTE: aprobación y reclutamiento]`): 5–8 farmacéuticos de consultas externas; texto sintético o seudonimizado autorizado; tareas: (a) analizar y decidir todas las propuestas, (b) corregir una propuesta errónea, (c) deshacer una decisión, (d) localizar la evidencia de una variable ámbar; medir éxito de tarea, tiempo, errores/propuestas aceptadas sin leer la evidencia (observación), y cuestionario SUS más comentarios abiertos. Fijar criterios de éxito **antes** de la prueba; no se proponen umbrales aquí por no existir línea base.
 4. Valorar ampliar objetivos táctiles a 44 px en móvil si se usa en tableta/móvil durante la consulta.
