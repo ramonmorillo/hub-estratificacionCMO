@@ -29,3 +29,4 @@ Procesamiento 100 % local; sin red, sin IA, sin telemetría de contenido, sin al
 
 ## Estado por herramienta (a 21-12-2026)
 Ver `INVENTARIO_Y_COBERTURA.md`. **Las 11 herramientas disponen de adaptador** (rama `claude/clinical-extractor-pilot` de cada repositorio, sin fusionar ni publicar). **10 herramientas usan el panel común** `cmo-extractor-panel.js` (Respiratorio, RCV, EM, VIH, Migraña, Inmunomediadas, Pediatría, Oncohematología, VHB/VHD y Coagulopatías); Enfermedades Raras conserva su puente local (`src/extractor-bridge.js`), piloto del panel, con la misma conducta. Detalle y resultados en `docs/EVALUACION_EXTRACTOR.md` de cada repositorio (sección «Interfaz»).
+- `MATRIZ_COBERTURA_CONSOLIDADA.md`: matriz de las 11 herramientas generada desde los adaptadores (`tools/cmo-coverage-matrix.mjs`).
