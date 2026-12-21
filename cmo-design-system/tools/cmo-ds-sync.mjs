@@ -9,7 +9,7 @@ import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FILES = ['src/cmo-tokens.css', 'src/cmo-components.css', 'src/cmo-flow.css', 'src/cmo-author-signature.js', 'src/cmo-report.js', 'src/cmo-pdf.js', 'src/cmo-flow.js', 'assets/cmo-mark.svg', 'assets/favicon.svg'];
+const FILES = ['src/cmo-extractor-panel.css', 'src/cmo-extractor-panel.js', 'src/cmo-tokens.css', 'src/cmo-components.css', 'src/cmo-flow.css', 'src/cmo-author-signature.js', 'src/cmo-report.js', 'src/cmo-pdf.js', 'src/cmo-flow.js', 'src/cmo-extractor-lexicon.js', 'src/cmo-extractor-core.js', 'src/cmo-extractor-drugs.js', 'src/cmo-extractor-labs.js', 'src/cmo-extractor-interview.js', 'src/cmo-clinical-extractor.js', 'assets/cmo-mark.svg', 'assets/favicon.svg'];
 const args = process.argv.slice(2);
 const target = args.find(a => !a.startsWith('--'));
 const destRel = args.includes('--dest') ? args[args.indexOf('--dest') + 1] : 'vendor/cmo-ds';

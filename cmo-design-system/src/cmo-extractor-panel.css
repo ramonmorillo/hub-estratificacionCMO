@@ -1,0 +1,40 @@
+/*!
+ * CMO Design System — Panel de extracción asistida · estilos (v1.0.0)
+ * @layer cmo.components, clases .cmo-xp*, sin !important. El estado nunca se comunica solo con color: lleva icono y texto.
+ */
+@layer cmo.components {
+  .cmo-xp { margin: 1rem 0; }
+  .cmo-xp__notice { padding: .75rem 1rem; border-left: 4px solid var(--cmo-warning, #b7791f); background: var(--cmo-warning-soft, #fff7e0); border-radius: 6px; font-size: .9rem; }
+  .cmo-xp__label { display: block; font-weight: 700; margin: .75rem 0 .25rem; }
+  .cmo-xp__text { box-sizing: border-box; width: 100%; min-height: 8rem; font: inherit; padding: .6rem; border: 1px solid var(--cmo-line, #b8c2cc); border-radius: 6px; }
+  .cmo-xp__bar { margin: .6rem 0; }
+  .cmo-xp__summary { background: var(--cmo-surface-sunk, #eef3fa); padding: 1rem; border-radius: 10px; margin: 1rem 0; }
+  .cmo-xp__counters { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; }
+  .cmo-xp__help, .cmo-xp__muted { color: var(--cmo-ink-muted, #4a5560); font-size: .85rem; }
+  .cmo-xp__muted { display: block; margin-top: .15rem; }
+  .cmo-xp__wrap { overflow-x: auto; margin: 1rem 0; }
+  .cmo-xp__table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .cmo-xp__table caption { text-align: left; font-weight: 700; padding: .4rem 0; }
+  .cmo-xp__table th, .cmo-xp__table td { border-bottom: 1px solid var(--cmo-line, #d3dae1); padding: .5rem; text-align: left; vertical-align: top; }
+  .cmo-xp__table tbody th { font-weight: 600; }
+  .cmo-xp__ctl { max-width: 100%; font: inherit; padding: .3rem; }
+  .cmo-xp__ev mark { background: #fff0a8; color: inherit; padding: 0 .1em; border-radius: .2em; }
+  .cmo-xp__badge { display: inline-block; padding: .1rem .5rem; border-radius: 99px; font-weight: 700; font-size: .78rem; border: 1px solid currentColor; }
+  .cmo-xp__badge--green { color: #11692f; background: #e0f4e6; }
+  .cmo-xp__badge--amber { color: #7a5300; background: #fff3cd; }
+  .cmo-xp__badge--red { color: #8b1a2b; background: #fde2e4; }
+  .cmo-xp__badge--grey { color: #4a5560; background: #eef1f4; }
+  .cmo-xp__act .cmo-btn { margin: .15rem; min-height: 36px; padding: .3rem .7rem; font-size: .85rem; }
+  .cmo-xp__decision { font-weight: 700; }
+  .cmo-xp__row.is-decided { opacity: .85; }
+  .cmo-xp__q, .cmo-xp__iv { margin-top: .35rem; font-size: .85rem; }
+  .cmo-xp__iv ol { padding-left: 1.2rem; }
+  .cmo-xp__bulk { background: var(--cmo-surface-sunk, #eef3fa); padding: 1rem; border-radius: 10px; }
+  .cmo-xp__check input[type="checkbox"] { flex: none; width: 1.5rem; height: 1.5rem; }
+  .cmo-xp__check { display: inline-flex; gap: .4rem; align-items: center; margin-right: .6rem; }
+  @media (max-width: 760px) {
+    .cmo-xp__table thead { position: absolute; left: -9999px; }
+    .cmo-xp__table tr, .cmo-xp__table td, .cmo-xp__table th { display: block; }
+    .cmo-xp__table td::before { content: attr(data-label); display: block; font-weight: 700; font-size: .75rem; color: var(--cmo-ink-muted, #4a5560); }
+  }
+}

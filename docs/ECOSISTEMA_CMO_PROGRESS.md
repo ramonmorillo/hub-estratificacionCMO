@@ -59,3 +59,16 @@ Plantilla adicional: `cmoncologia/src/assessment.js` (modelo de campos con vario
 
 - Hub 1.4.0: añadida **CMO-Enfermedades Raras** (`ramonmorillo.es/cmoraras/`, v1.0.0 del 2026-12-18, Design System 0.3.0). Se incorpora solo al catálogo del hub; **no se ha auditado ni adaptado su motor ni su informe** desde este repositorio.
 - Pendiente del autor: `clinicalReviewDate` y `copyright` de esa herramienta (`null`), y su estado de validación clínica.
+
+
+## 2026-12-21 — CMO Clinical Extractor 1.0.0 (Design System 0.4.0)
+- Núcleo común del extractor en `cmo-design-system/` (léxico, núcleo, fármacos, analítica, entrevista/incertidumbre); documentación en `docs/extractor/`.
+- Piloto: Respiratorio (`claude/clinical-extractor-pilot`, sin fusionar). Resto de herramientas: pendientes (matrices y adaptadores).
+- La decisión previa #3 («reglas de extracción no tocadas») queda superada por el encargo del 21-12-2026; **pesos, puntos de corte y clasificación siguen sin tocarse**.
+
+## 2026-12-21 (cierre de sesión) — Extractor: 11 adaptadores y panel común
+- Las 11 herramientas tienen adaptador del CMO Clinical Extractor y banco sintético (36 casos: 12 dev + 24 eval; **no es validación clínica**), con pruebas de regresión y huellas que garantizan que pesos, puntos de corte y reglas de clasificación no han cambiado. Ramas `claude/clinical-extractor-pilot` en cada repositorio; **sin PR ni fusión ni publicación**.
+- Panel común `cmo-design-system/src/cmo-extractor-panel.js` (+ `.css`) integrado en las 11 herramientas (Raras migró desde su piloto con puente local, ya retirado; commit e26c6be de su rama). El texto pegado se borra tras el análisis y no se guarda; nada se incorpora sin confirmación; nunca se sobrescribe un dato manual sin confirmar.
+- Corregido el alcance de la negación en el núcleo (coma + preposición de situación abre segmento).
+- Resuelto en diciembre de 2026 (ramas `claude/clinical-extractor-pilot`, sin fusionar): servicios de extracción remota retirados (RCV, Inmunomediadas), paso 3 de Inmunomediadas retirado (flujo de 6 pasos), filtrado por patología en Coagulopatías (`applies`), auditoría sintética de `whenNegated`, panel común en las 11 herramientas y evaluación técnica de usabilidad.
+- Pendiente: revisión clínica de clases y de textos de política, prueba de usabilidad con usuarios y lector de pantalla, validación clínica con datos reales anonimizados (ver `docs/extractor/LIMITACIONES_Y_VALIDACION.md`).
