@@ -6,6 +6,7 @@
   - No contiene lógica clínica de ningún modelo: cada herramienta aporta un adaptador y conserva su motor intacto.
   - `tools/cmo-ds-sync.mjs` copia también estos ficheros. Pruebas: `tests/extractor.test.mjs`.
   - Corrección de léxico: «se suspendió / se retiró» (pretérito) se reconoce como tratamiento suspendido (defecto detectado en la evaluación de Respiratorio).
+  - Correcciones de léxico y núcleo detectadas en la evaluación de Riesgo Cardiovascular y Esclerosis Múltiple: «no» solo niega si cierra la cláusula («HTA no controlada» no es una negación); las flexiones válidas (tratamientos, diagnosticado) no se «reparan» como erratas; fármacos de EM añadidos al diccionario (alemtuzumab, ublituximab, ponesimod, mitoxantrona) [PENDIENTE: revisión por farmacéutico de hospital].
 
 ## 0.3.0 — 2026-11-11
 - **Núcleo transversal del flujo asistencial** (opt-in; aditivo y compatible con 0.2.0):
