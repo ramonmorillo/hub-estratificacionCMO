@@ -6,7 +6,7 @@
   .cmo-xp { margin: 1rem 0; }
   .cmo-xp__notice { padding: .75rem 1rem; border-left: 4px solid var(--cmo-warning, #b7791f); background: var(--cmo-warning-soft, #fff7e0); border-radius: 6px; font-size: .9rem; }
   .cmo-xp__label { display: block; font-weight: 700; margin: .75rem 0 .25rem; }
-  .cmo-xp__text { width: 100%; min-height: 8rem; font: inherit; padding: .6rem; border: 1px solid var(--cmo-line, #b8c2cc); border-radius: 6px; }
+  .cmo-xp__text { box-sizing: border-box; width: 100%; min-height: 8rem; font: inherit; padding: .6rem; border: 1px solid var(--cmo-line, #b8c2cc); border-radius: 6px; }
   .cmo-xp__bar { margin: .6rem 0; }
   .cmo-xp__summary { background: var(--cmo-surface-sunk, #eef3fa); padding: 1rem; border-radius: 10px; margin: 1rem 0; }
   .cmo-xp__counters { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; }
@@ -30,6 +30,7 @@
   .cmo-xp__q, .cmo-xp__iv { margin-top: .35rem; font-size: .85rem; }
   .cmo-xp__iv ol { padding-left: 1.2rem; }
   .cmo-xp__bulk { background: var(--cmo-surface-sunk, #eef3fa); padding: 1rem; border-radius: 10px; }
+  .cmo-xp__check input[type="checkbox"] { flex: none; width: 1.5rem; height: 1.5rem; }
   .cmo-xp__check { display: inline-flex; gap: .4rem; align-items: center; margin-right: .6rem; }
   @media (max-width: 760px) {
     .cmo-xp__table thead { position: absolute; left: -9999px; }

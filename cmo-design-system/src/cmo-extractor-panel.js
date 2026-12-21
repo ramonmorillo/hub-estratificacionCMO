@@ -107,6 +107,11 @@ export function mountExtractorPanel(root, cfg) {
       <div class="cmo-xp__bulk"><label class="cmo-xp__check"><input type="checkbox" data-xp="bulkbox"> He revisado la evidencia de las propuestas explícitas</label> <button type="button" class="cmo-btn" data-xp="bulk" disabled>Confirmar propuestas explícitas revisadas</button><p class="cmo-xp__help">Solo incorpora propuestas explícitas sin modificar y sin conflicto con datos ya registrados. Las dudosas, contradictorias, no atribuibles, manuales o sin información nunca se incorporan automáticamente.</p></div>`;
     refreshBulk();
     if (focusId) out.querySelector(`[data-xp-row="${CSS.escape(focusId)}"] select, [data-xp-row="${CSS.escape(focusId)}"] input, [data-xp-row="${CSS.escape(focusId)}"] button`)?.focus();
+    // Si la fila decidida quedó en un bloque plegado (no enfocable), el foco no debe caer al <body>: pasa a la siguiente fila pendiente o al resumen.
+    if (focusId && !root.contains(document.activeElement)) {
+      const next = out.querySelector('.cmo-xp__row:not([hidden]) [data-xp-accept]') || out.querySelector('.cmo-xp__summary');
+      if (next) { if (!next.matches('button, select, input')) next.setAttribute('tabindex', '-1'); next.focus(); }
+    }
   }
   const rowControl = id => out.querySelector(`[data-xp-value="${CSS.escape(id)}"]`);
   const bulkEligible = () => Object.values(st.result.variables).filter(v => {
