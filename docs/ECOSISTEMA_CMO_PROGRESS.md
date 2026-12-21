@@ -68,6 +68,6 @@ Plantilla adicional: `cmoncologia/src/assessment.js` (modelo de campos con vario
 
 ## 2026-12-21 (cierre de sesión) — Extractor: 11 adaptadores y panel común
 - Las 11 herramientas tienen adaptador del CMO Clinical Extractor y banco sintético (36 casos: 12 dev + 24 eval; **no es validación clínica**), con pruebas de regresión y huellas que garantizan que pesos, puntos de corte y reglas de clasificación no han cambiado. Ramas `claude/clinical-extractor-pilot` en cada repositorio; **sin PR ni fusión ni publicación**.
-- Panel común `cmo-design-system/src/cmo-extractor-panel.js` (+ `.css`) integrado en 10 herramientas; Raras conserva su puente local. El texto pegado se borra tras el análisis y no se guarda; nada se incorpora sin confirmación; nunca se sobrescribe un dato manual sin confirmar.
+- Panel común `cmo-design-system/src/cmo-extractor-panel.js` (+ `.css`) integrado en las 11 herramientas (Raras migró desde su piloto con puente local, ya retirado; commit e26c6be de su rama). El texto pegado se borra tras el análisis y no se guarda; nada se incorpora sin confirmación; nunca se sobrescribe un dato manual sin confirmar.
 - Corregido el alcance de la negación en el núcleo (coma + preposición de situación abre segmento).
 - Decisiones pendientes del autor: retirada de los servicios de extracción remota opcionales (RCV, Inmunomediadas), paso 3 de Inmunomediadas, filtrado por patología en Coagulopatías, auditoría de reglas `whenNegated`, validación clínica y de usabilidad (ver `docs/extractor/LIMITACIONES_Y_VALIDACION.md`).
