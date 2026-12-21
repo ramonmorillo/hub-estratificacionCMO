@@ -1,7 +1,10 @@
 # Limitaciones pendientes y propuesta de validación clínica posterior
 
 ## Limitaciones
-1. Solo Respiratorio tiene adaptador v3; el panel de la aplicación aún usa v2.0.0 (hay vista compatible `analyzeTextV3()`); falta el panel UX completo (contadores, confirmación individual/por lotes de alta confianza, localizar en texto, deshacer, entrevista, incertidumbre) y el aviso de uso de datos desidentificados en la interfaz.
+1. **Usabilidad no evaluada**: el panel común (confirmar / corregir / rechazar / localizar / deshacer / limpiar, entrevista sugerida, incertidumbre) cumple las pruebas automáticas y de accesibilidad, pero no se ha probado con farmacéuticos. `[PENDIENTE: evaluación de usabilidad]`.
+1b. **Negación**: la lógica de alcance (NegEx en español) es heurística. Una coma seguida de preposición de situación («en», «con», «bajo», «durante», «actualmente») abre un segmento nuevo; riesgo residual en construcciones como «sin fiebre, con o sin tos». Las reglas con `whenNegated: 'no'` no se han auditado una a una. `[PENDIENTE: auditoría de reglas whenNegated]`.
+1c. **Servicios remotos opcionales**: RCV (`extractionEndpointUrl`) e Inmunomediadas (`clinical-extraction-service.js`) conservan su código de extracción remota opcional, ya no invocado desde la interfaz; no se ha tocado. `[PENDIENTE: decisión del autor sobre su retirada]`. En Inmunomediadas, además, el paso 3 («Revisión» por estados de IA) queda sin función con el nuevo flujo. `[PENDIENTE: decisión del autor]`.
+1d. **Cobertura de la interfaz por variable**: Coagulopatías muestra todas las variables del extractor aunque alguna no aplique a la patología elegida (el motor las ignora); el análisis de incertidumbre de Oncohematología solo cuenta lo confirmado por el extractor. `[PENDIENTE: filtrado por patología]`.
 2. Diccionario de fármacos y catálogos ISMP/MARC y del anexo SEFH: `[PENDIENTE: revisión por farmacéutico de hospital]`; cobertura no exhaustiva.
 3. Banco sintético redactado por el equipo de desarrollo: sin validez externa; el subconjunto «eval» tuvo una corrección posterior (ver informe de Respiratorio).
 4. No se evalúan textos largos de Diraya reales, tablas pegadas con formatos heterogéneos, ni OCR.

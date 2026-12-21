@@ -295,9 +295,17 @@ test('entrevista: contradicción → aclarar; ámbar → confirmar', () => {
 });
 
 // ── Privacidad (análisis estático del código distribuido) ──
+test('panel de interfaz: sin red, almacenamiento, consola ni reloj; el HTML dinámico se escapa', () => {
+  const code = readFileSync(new URL('../src/cmo-extractor-panel.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  for (const bad of [/\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /localStorage/, /sessionStorage/, /indexedDB/, /document\.cookie/, /console\./, /\beval\s*\(/, /new Function/, /document\.write/, /\bnew Date\s*\(/, /Date\.now/, /https?:\/\//, /<script/i, /!important/])
+    assert.ok(!bad.test(code), `panel contiene ${bad}`);
+  assert.match(code, /import \{[^}]*escapeHtml[^}]*\} from '\.\/cmo-clinical-extractor\.js'/);
+  // Toda interpolación de texto procedente del documento o del adaptador pasa por escapeHtml
+  for (const m of code.split('\n').filter(l => !/await ask\(/.test(l)).join('\n').matchAll(/\$\{([^}]*)\}/g)) { const e = m[1]; if (/(\.text|\.matched|\.label|\.reason|\.question|\.why|\.categoryLabel|labelOf|\.value)\b/.test(e) && !/escapeHtml|\?\s*['`"]|\.length|String\(|\bsel\b/.test(e)) assert.fail(`interpolación sin escapar: ${e}`); }
+});
 test('privacidad: el extractor no usa red, almacenamiento, consola, DOM peligroso, fechas del reloj ni dependencias remotas', () => {
   const dir = new URL('../src/', import.meta.url);
-  for (const f of readdirSync(dir).filter(n => /^cmo-(clinical-)?extractor.*\.js$/.test(n))) {
+  for (const f of readdirSync(dir).filter(n => /^cmo-(clinical-)?extractor.*\.js$/.test(n) && n !== 'cmo-extractor-panel.js')) {
     const code = readFileSync(new URL(f, dir), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     for (const bad of [/\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /localStorage/, /sessionStorage/, /indexedDB/, /document\.cookie/, /console\./, /\beval\s*\(/, /new Function/, /innerHTML/, /outerHTML/, /document\.write/, /\bnew Date\s*\(\s*\)/, /Date\.now/, /location\./, /history\./, /import\s*\(\s*['"]https?:/, /from\s+['"]https?:/, /<script/i, /navigator\./])
       assert.ok(!bad.test(code), `${f} contiene ${bad}`);

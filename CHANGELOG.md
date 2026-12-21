@@ -2,6 +2,9 @@
 
 Formato SemVer. Las versiones anteriores a 1.0.0 no estaban numeradas y se identifican por su commit.
 
+## Sin publicar — diciembre de 2026
+- Design System 0.4.0 (sin publicar): panel común «Extracción asistida de información clínica» (`cmo-extractor-panel.js/.css`, `@layer cmo.components`, clases `.cmo-xp*`) y corrección del alcance de la negación en el núcleo del extractor. Sin cambios de lógica clínica en ninguna herramienta. No modifica `cmo-app-meta` ni el catálogo del hub.
+
 ## 1.4.0 — 2026-12-18
 - Nueva herramienta en el catálogo: **CMO-Enfermedades Raras** (categoría «Enfermedades raras», `https://ramonmorillo.es/cmoraras/`; submarca `#6a3fa0`, la declarada por la propia herramienta). Añadida también a la tabla de la guía y a su PDF. Las 10 herramientas anteriores no cambian (verificado en `tests/hub.e2e.mjs`). `cmo-app-meta` 1.3.1 → 1.4.0, `releaseDate: "2026-12-18"` (hub, guía y aviso legal).
 

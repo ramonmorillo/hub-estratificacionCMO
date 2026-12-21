@@ -48,7 +48,7 @@ Clases: **E**xtraíble directa · **D**erivable por regla documentada · **M**an
 | hospitalUrgency | 3 | ≥2 ingresos y/o ≥2 urgencias respiratorias último año | D | Recuento por periodo y causa → + ventana por fecha absoluta (si hay fecha de referencia) | Periodo/causa no especificados → revisión | Preguntar |
 
 ## 3. Matrices de las otras 10 herramientas
-`[PENDIENTE: matriz variable a variable]`. Requiere, para cada herramienta, volcar sus variables del motor (ya localizadas en el código, ver §1), asignar clase E/D/M/N con las definiciones operativas del propio modelo y diseñar su adaptador y banco sintético (≥30 casos). No se ha completado en esta sesión; no se han modificado esos repositorios.
+Las matrices variable a variable de las otras 10 herramientas figuran en el `docs/EVALUACION_EXTRACTOR.md` y en el adaptador (`rules`, `resolution`: extraíble / derivable / manual) de cada repositorio; no se duplican aquí. `[PENDIENTE: consolidar las 11 matrices en una única tabla de revisión clínica]`.
 
 ## 4. Inconsistencias metodológicas observadas (documentadas, no corregidas)
 - Respiratorio: la regla «EPOC ⇒ naïve a terapia hospitalaria = Sí» es del modelo; v3 la propone como derivada (ámbar).
