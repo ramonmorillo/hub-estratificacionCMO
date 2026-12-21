@@ -5,6 +5,7 @@
   - `src/cmo-extractor-lexicon.js` (léxico español: negación, incertidumbre, temporalidad, apartados, abreviaturas) · `src/cmo-extractor-core.js` (normalización con posiciones, segmentación, contexto, fechas, estados V/Á/R/G) · `src/cmo-extractor-drugs.js` (principios activos, marcas, asociaciones a dosis fija, pauta; recuentos separados) · `src/cmo-extractor-labs.js` (valor+unidad+fecha, conversión segura, vigencia) · `src/cmo-extractor-interview.js` (entrevista y análisis de incertidumbre con el motor original) · `src/cmo-clinical-extractor.js` (API y contrato de adaptador).
   - No contiene lógica clínica de ningún modelo: cada herramienta aporta un adaptador y conserva su motor intacto.
   - `tools/cmo-ds-sync.mjs` copia también estos ficheros. Pruebas: `tests/extractor.test.mjs`.
+  - Corrección de léxico: «se suspendió / se retiró» (pretérito) se reconoce como tratamiento suspendido (defecto detectado en la evaluación de Respiratorio).
 
 ## 0.3.0 — 2026-11-11
 - **Núcleo transversal del flujo asistencial** (opt-in; aditivo y compatible con 0.2.0):

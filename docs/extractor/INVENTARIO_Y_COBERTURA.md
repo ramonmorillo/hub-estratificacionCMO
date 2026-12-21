@@ -1,0 +1,56 @@
+# Inventario de herramientas y matriz de cobertura de extracción (diciembre de 2026)
+
+Fuentes: catálogo del hub (`index.html`, 11 herramientas), código de cada repositorio (clonado en modo lectura) y `docs/ECOSISTEMA_CMO_AUDIT.md`. Los recuentos de variables proceden de la lectura de cada motor; **no se ha validado clínicamente** ninguna definición.
+
+## 1. Inventario
+| Herramienta (repo) | Variables | Extractor actual (ubicación) | Observaciones de auditoría | Adaptador v3 |
+|---|---|---|---|---|
+| CMO-VIH (`cmo-vih-app`) | 16 | `assets/modules/ai-module.js` (≈400 líneas) | Variables por `evaluateCase` (`cmo-engine.js`) | Pendiente |
+| Respiratorio (`cmorespiratorio`) | 22 | `src/extractor.js` v2.0.0 (referente; hash fijado) | Negación por cláusula, familia, incertidumbre, contradicciones | **Hecho** (rama `claude/clinical-extractor-pilot`) |
+| Riesgo Cardiovascular (`cmoriesgocardiovascular`) | 20 | `assets/modules/heuristic-extraction.js` (14 líneas) | Extracción mínima | Pendiente |
+| Esclerosis Múltiple (`estratificacionEM`) | 28 | `assets/js/extraction-rules.js` (subcadenas) | FP conocido: «no fumador»→tabaquismo; «15 años»→<16 | Pendiente |
+| Migraña (`estratificacionmigrana/cmo-migrana-app`) | 22 | `src/local-extractor.mjs` | — | Pendiente |
+| Inmunomediadas (`cmoinmunomediadas`) | 30 | `assets/modules/heuristic-extraction.js` | — | Pendiente |
+| Pediatría (`cmopediatria`) | 20 | extractor con ventana de negación de 20 caracteres | Negación frágil | Pendiente |
+| Oncohematología (`cmoncologia`) | 26 | `src/extractor.js` (141 líneas) | — | Pendiente |
+| Coagulopatías (`cmocoagulopatias`) | n/d | `src/domain/hce.ts` (82 líneas) | Regla obligatoria: terapia avanzada → P1; pruebas (vitest) no ejecutadas por falta de `npm install` | Pendiente |
+| VHB/VHD (`cmo-vhb-vhd`) | ≈ secciones A–E | `app.js` (≈1091 líneas) | — | Pendiente |
+| Enfermedades Raras (`cmoraras`) | 18 | `src/extractor.js` (279 líneas) | Herramienta nueva del hub 1.4.0 | Pendiente |
+
+Línea base de pruebas antes de modificar (21-12-2026): hub 24/24; Respiratorio 53/53; VIH 68/68; RCV 22/22; EM 21/21; Inmunomediadas 29/29; Pediatría 38/38; Oncohematología 58/58; VHB/VHD 30/30; Raras 46/46; Migraña 89/89. Coagulopatías: `[PENDIENTE: npm install + vitest]`.
+
+## 2. Matriz de cobertura — Respiratorio (completa, 22 variables)
+Clases: **E**xtraíble directa · **D**erivable por regla documentada · **M**anual (juicio/entrevista) · **N**o evaluable por texto. Puntos = peso del modelo (sin cambios).
+
+| Variable | Pts | Definición operativa (modelo) | Clase | Método v2.0.0 → v3 | Limitaciones | Mejora propuesta/entrevista |
+|---|---|---|---|---|---|---|
+| pregnancyPuerperium | auto | Embarazo/puerperio (P1 automática) | E | Regex → idem + negación/familia/sospecha del núcleo | «Embarazos previos» ≠ actual → revisión | Preguntar estado actual |
+| age | 2 | Edad (<18 deriva) | E | Regex → idem | Edad en tablas/rangos no cubierta | Confirmar edad |
+| bmi | 3 | IMC | E | Regex → idem | IMC no calculado a partir de peso/talla (no se deriva) | Peso y talla |
+| respComorbidity | 2 | ≥2 patologías respiratorias con tratamiento | D | Conteo patologías → idem + «ambas en tratamiento» | Exige tratamiento de cada una → ámbar | Confirmar |
+| nonRespComorbidity | 3 | Comorbilidad no respiratoria con fármaco | E | Lista + cue de tratamiento → negación de un ítem ⇒ revisión (no «No») | Listas largas incompletas | Entrevista |
+| mentalDisorder | 3 | Trastorno mental con tratamiento específico | E | idem | Transitorio/resuelto → revisión | Entrevista |
+| cognitiveSensory | 4 | Deterioro cognitivo-sensorial | E | idem | Patología ocular ≠ déficit funcional | Valoración funcional |
+| severityOxygen | 2 | Oxigenoterapia / criterios de gravedad por patología | E | Umbrales (TAI, FVC, DLCO, FEV1 CF, SNOT-22, VAS, BSI, FACED, CAT; caídas FVC ≥10 %, DLCO ≥15 %) → idem; **corrige EQ-VAS≠VAS nasal** | Valor sin % o sin patología → revisión | Pruebas funcionales |
+| nonAdherence | 4 | Falta de adherencia (TAI <45, MPR <0,8, Morisky…) | E | idem | «Olvidos» + MPR alto → contradicción/revisión | **Aplicar instrumento** (TAI/Morisky/MPR); no se sustituye |
+| worseningMeds | 4 | Fármacos del anexo SEFH que empeoran la patología | E | Catálogo por patología → idem; suspendido/alergia no cuentan (+pretérito) | Catálogo parcial `[PENDIENTE: verificación]` | Revisar automedicación |
+| ismpHighRisk | 4 | Alto riesgo (MARC/ISMP) | E | Subconjunto local → idem | `[PENDIENTE: verificación frente a lista vigente]` | Revisar medicación |
+| pharmGoals | 2 | Objetivos farmacoterapéuticos (Sí = alcanzados) | M | Regex → **ámbar siempre** | Juicio profesional | Entrevista |
+| polypharmacy | 3 | ≥6 principios activos | D | Recuento declarado → + recuento desde lista (derivado, ámbar); nunca «No» desde una lista | Listas incompletas; formas ≠ principios | Confirmar recuento |
+| complexHospitalMeds | 2 | Medicación hospitalaria compleja | E | Regex vías/dispositivos/fármacos → idem | Inhaladores solos → revisión | Preguntar |
+| naiveHospitalTherapy | 1 | Naïve a terapia hospitalaria (EPOC: Sí siempre) | D | idem → ámbar (regla del modelo derivada) | Sin «desde» no se infiere | Preguntar |
+| medicationChanges6m | 1 | Cambios en 6 meses | E | idem + ventana de fechas | Sin fecha → revisión | Preguntar |
+| activeSmoking | 4 | Tabaquismo activo | E | idem + contradicción exfumador/fumador | Vapeo/pasivo → revisión | Preguntar |
+| alcoholDrugs | 3 | Consumo problemático | M | → ámbar siempre | Juicio | Entrevista |
+| occupationalExposure | 3 | Exposición laboral reiterada | E | idem | Pasada/doméstica → revisión | Preguntar |
+| socioeconomic | 3 | Condición socioeconómica desfavorable | M | → ámbar siempre | Determinante social | Trabajo social/entrevista |
+| qualityOfLife | 3 | EQ-5D-5L moderado+ y/o <50 | E | idem | Solo con instrumento aplicado | **Aplicar EQ-5D-5L** |
+| hospitalUrgency | 3 | ≥2 ingresos y/o ≥2 urgencias respiratorias último año | D | Recuento por periodo y causa → + ventana por fecha absoluta (si hay fecha de referencia) | Periodo/causa no especificados → revisión | Preguntar |
+
+## 3. Matrices de las otras 10 herramientas
+`[PENDIENTE: matriz variable a variable]`. Requiere, para cada herramienta, volcar sus variables del motor (ya localizadas en el código, ver §1), asignar clase E/D/M/N con las definiciones operativas del propio modelo y diseñar su adaptador y banco sintético (≥30 casos). No se ha completado en esta sesión; no se han modificado esos repositorios.
+
+## 4. Inconsistencias metodológicas observadas (documentadas, no corregidas)
+- Respiratorio: la regla «EPOC ⇒ naïve a terapia hospitalaria = Sí» es del modelo; v3 la propone como derivada (ámbar).
+- Caso H del banco A–J: «nonRespComorbidity: no detectado» persiste en v2.0.0 y v3 (comorbilidad redactada sin cue de tratamiento).
+- Resto de incoherencias por herramienta: `docs/ECOSISTEMA_CMO_AUDIT.md` §4–5.

@@ -297,3 +297,9 @@ test('privacidad: el extractor no usa red, almacenamiento, consola, DOM peligros
       assert.ok(!bad.test(code), `${f} contiene ${bad}`);
   }
 });
+
+test('fármacos: formas de pretérito «se suspendió / se retiró» cuentan como suspendido', () => {
+  const m = meds('Se suspendió el tratamiento con enalapril por tos. Se retiró la sertralina. Toma bisoprolol 5 mg.');
+  const st = Object.fromEntries(m.entries.map(e => [e.product, e.status]));
+  assert.equal(st.enalapril, 'suspended'); assert.equal(st.sertralina, 'suspended'); assert.equal(st.bisoprolol, 'active');
+});
