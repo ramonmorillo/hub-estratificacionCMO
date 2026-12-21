@@ -288,6 +288,8 @@ eletriptan|triptan|eletriptan|relpax|
 almotriptan|triptan|almotriptan|almogran|
 naratriptan|triptan|naratriptan|naramig|
 flunarizina|preventivo migrana|flunarizina|sibelium|
+atogepant|gepante|atogepant|aquipta|
+rimegepant|gepante|rimegepant|vydura|
 onabotulinumtoxina|toxina botulinica|onabotulinumtoxina,toxina botulinica|botox|
 emicizumab|hemofilia|emicizumab|hemlibra|
 nusinersen|rara|nusinersen|spinraza|

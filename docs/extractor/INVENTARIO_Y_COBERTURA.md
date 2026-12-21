@@ -9,7 +9,7 @@ Fuentes: catálogo del hub (`index.html`, 11 herramientas), código de cada repo
 | Respiratorio (`cmorespiratorio`) | 22 | `src/extractor.js` v2.0.0 (referente; hash fijado) | Negación por cláusula, familia, incertidumbre, contradicciones | **Hecho** (rama `claude/clinical-extractor-pilot`) |
 | Riesgo Cardiovascular (`cmoriesgocardiovascular`) | 20 | `assets/modules/heuristic-extraction.js` (14 líneas) | Extracción mínima; la HTA siempre puntuaba como riesgo y el infarto antiguo como «primer año». Existe vía opcional `extractionEndpointUrl` (servidor) | **Hecho** (rama `claude/clinical-extractor-pilot`, 32 casos; ver `docs/EVALUACION_EXTRACTOR.md` del repo) |
 | Esclerosis Múltiple (`estratificacionEM`) | 28 | `assets/js/extraction-rules.js` (subcadenas) | FP conocido: «no fumador»→tabaquismo; «15 años»→<16 | **Hecho** (rama `claude/clinical-extractor-pilot`; 34 casos sintéticos, 34/34 pruebas; ver `docs/EVALUACION_EXTRACTOR.md` del repositorio) |
-| Migraña (`estratificacionmigrana/cmo-migrana-app`) | 22 | `src/local-extractor.mjs` | — | Pendiente |
+| Migraña (`estratificacionmigrana/cmo-migrana-app`) | 22 | `src/local-extractor.mjs` | — | **Hecho** (rama `claude/clinical-extractor-pilot`; 34 casos sintéticos, 109/109 pruebas; ver `cmo-migrana-app/docs/EVALUACION_EXTRACTOR.md`) |
 | Inmunomediadas (`cmoinmunomediadas`) | 30 | `assets/modules/heuristic-extraction.js` | — | Pendiente |
 | Pediatría (`cmopediatria`) | 20 | extractor con ventana de negación de 20 caracteres | Negación frágil | Pendiente |
 | Oncohematología (`cmoncologia`) | 26 | `src/extractor.js` (141 líneas) | — | Pendiente |
