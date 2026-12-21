@@ -78,6 +78,9 @@ export function editDistance(a, b, max) {
  * dos en palabras ≥ 11 letras). Solo corrige si el candidato es ÚNICO, comparte la primera letra y la palabra
  * no es ya del vocabulario. Cada corrección queda registrada (las propuestas posteriores se marcan F1 → ámbar).
  */
+// Una diferencia solo en la terminación flexiva o derivativa (plural, género, participio…) NO es una errata: no se «repara».
+const INFLECTION = new Set(['', 's', 'es', 'a', 'as', 'o', 'os', 'e', 'ado', 'ada', 'ados', 'adas', 'ido', 'ida', 'idos', 'idas', 'ar', 'er', 'ir', 'an', 'en', 'ando', 'iendo', 'cion', 'ciones', 'sion', 'siones', 'ico', 'ica', 'icos', 'icas', 'al', 'ales', 'ante', 'antes', 'ente', 'entes', 'dad', 'dades', 'ista', 'istas', 'oso', 'osa', 'ivo', 'iva', 'mente']);
+function isInflection(w, v) { let p = 0; while (p < w.length && p < v.length && w[p] === v[p]) p++; return INFLECTION.has(w.slice(p)) && INFLECTION.has(v.slice(p)); }
 function repairTypos(f, vocabulary) {
   const vocab = [...vocabulary].filter(w => w.length >= 7);
   if (!vocab.length) return { t: f, map: null, repairs: [] };
@@ -88,7 +91,7 @@ function repairTypos(f, vocabulary) {
     const max = w.length >= 11 ? 2 : 1;
     let best = null; let tie = false;
     for (const v of vocab) {
-      if (v[0] !== w[0]) continue;
+      if (v[0] !== w[0] || isInflection(w, v)) continue;
       const d = editDistance(w, v, max);
       if (d <= max) { if (best && best.d === d && best.v !== v) tie = true; if (!best || d < best.d) { best = { v, d }; tie = false; } }
     }

@@ -311,3 +311,9 @@ test('«HTA no controlada» es un calificativo, no una negación de HTA; «disne
   assert.equal(neg('Disnea: no. Tos: si.'), true);
   assert.equal(neg('HTA no, dislipemia si.'), true);
 });
+
+test('corrección tipográfica: las flexiones válidas no se «reparan» (tratamientos, diagnosticado) y las erratas sí', async () => {
+  const {prepare} = await import('../src/cmo-extractor-core.js'); const vocabulary = ['tratamiento', 'diagnostico', 'embarazada', 'fumador'];
+  for (const w of ['tratamientos', 'diagnosticado', 'embarazadas']) { const d = prepare(w, {vocabulary}); assert.equal(d.repairs.length, 0, w); assert.equal(d.t, w); }
+  for (const [w, to] of [['tratamieto', 'tratamiento'], ['fumadro', 'fumador']]) { const d = prepare(w, {vocabulary}); assert.equal(d.t, to); assert.equal(d.repairs.length, 1); }
+});

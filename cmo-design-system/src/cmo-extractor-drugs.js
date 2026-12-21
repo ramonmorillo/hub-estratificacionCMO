@@ -234,6 +234,10 @@ natalizumab|EM|natalizumab|tysabri|
 ocrelizumab|EM|ocrelizumab|ocrevus|
 ofatumumab|EM|ofatumumab|kesimpta|
 cladribina|EM|cladribina|mavenclad|
+alemtuzumab|EM|alemtuzumab|lemtrada
+ublituximab|anti-CD20|ublituximab|briumvi
+ponesimod|EM|ponesimod|ponvory
+mitoxantrona|antineoplásico|mitoxantrona|
 biktarvy|TAR||biktarvy|bictegravir+emtricitabina+tenofovir alafenamida
 dolutegravir|TAR|dolutegravir|tivicay|
 dovato|TAR||dovato|dolutegravir+lamivudina
