@@ -5,7 +5,7 @@ Fuentes: catálogo del hub (`index.html`, 11 herramientas), código de cada repo
 ## 1. Inventario
 | Herramienta (repo) | Variables | Extractor actual (ubicación) | Observaciones de auditoría | Adaptador v3 |
 |---|---|---|---|---|
-| CMO-VIH (`cmo-vih-app`) | 16 | `assets/modules/ai-module.js` (≈400 líneas) | Variables por `evaluateCase` (`cmo-engine.js`) | Pendiente |
+| CMO-VIH (`cmo-vih-app`) | 16 | `assets/modules/ai-module.js` (≈400 líneas) | Variables por `evaluateCase` (`cmo-engine.js`) | **Hecho** (rama `claude/clinical-extractor-pilot`; 34 casos sintéticos, 84/84 pruebas; ver `docs/EVALUACION_EXTRACTOR.md` del repositorio) |
 | Respiratorio (`cmorespiratorio`) | 22 | `src/extractor.js` v2.0.0 (referente; hash fijado) | Negación por cláusula, familia, incertidumbre, contradicciones | **Hecho** (rama `claude/clinical-extractor-pilot`) |
 | Riesgo Cardiovascular (`cmoriesgocardiovascular`) | 20 | `assets/modules/heuristic-extraction.js` (14 líneas) | Extracción mínima; la HTA siempre puntuaba como riesgo y el infarto antiguo como «primer año». Existe vía opcional `extractionEndpointUrl` (servidor) | **Hecho** (rama `claude/clinical-extractor-pilot`, 32 casos; ver `docs/EVALUACION_EXTRACTOR.md` del repo) |
 | Esclerosis Múltiple (`estratificacionEM`) | 28 | `assets/js/extraction-rules.js` (subcadenas) | FP conocido: «no fumador»→tabaquismo; «15 años»→<16 | **Hecho** (rama `claude/clinical-extractor-pilot`; 34 casos sintéticos, 34/34 pruebas; ver `docs/EVALUACION_EXTRACTOR.md` del repositorio) |
