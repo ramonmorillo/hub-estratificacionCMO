@@ -8,6 +8,7 @@
  *
  * mountExtractorPanel(root, {
  *   adapter, uncertaintyAdapter?,          // adaptador del núcleo; uncertaintyAdapter = withCase(motor original) o función que lo devuelve (opcional)
+ *   applies?(id) → boolean (opcional; false = la variable no aplica al caso actual y no se muestra ni cuenta),
  *   optionsOf(id) → {type:'number',min,max,step?} | {type:'choice',options:[{value,label}]} | {type:'fixed'} (compuesta: requiere describe(id, valor); se incorpora tal cual) | null (no editable aquí),
  *   get(id) → valor actual del formulario ('' si no hay; en variables 'fixed', su descripción), set(id, valor) → {ok, message?}, clear(id),
  *   snapshot?(id) / restore?(id, instantánea) (opcionales; para deshacer variables compuestas),
@@ -37,6 +38,8 @@ export function mountExtractorPanel(root, cfg) {
     <div class="cmo-xp__out" aria-live="polite"></div>`;
   const $ = s => root.querySelector(s); const out = $('.cmo-xp__out'); const text = $('.cmo-xp__text');
   const defs = new Map(cfg.adapter.variables.map(v => [v.id, v]));
+  // Variables que no aplican al caso actual (p. ej. según la patología) no se muestran ni cuentan; se consulta en cada render. Sin cfg.applies, aplican todas.
+  const applies = id => !cfg.applies || cfg.applies(id) !== false;
   const optionsOf = id => cfg.optionsOf(id) || null;
   const labelOf = (id, value) => { const o = optionsOf(id); if (!o) return String(value ?? ''); if (o.type === 'fixed') return value === '' || value == null ? '' : cfg.describe(id, value); if (o.type === 'number') return value === '' ? '' : `${value}`; return o.options.find(x => String(x.value) === String(value))?.label || ''; };
   const isFixed = id => optionsOf(id)?.type === 'fixed';
@@ -73,7 +76,7 @@ export function mountExtractorPanel(root, cfg) {
       <td data-label="Acción" class="cmo-xp__act">${actions}<span class="cmo-xp__msg" role="status"></span></td></tr>`;
   }
   function counts() {
-    const vs = Object.values(st.result.variables), d = st.decisions;
+    const vs = Object.values(st.result.variables).filter(v => applies(v.id)), d = st.decisions;
     return {
       confirmed: vs.filter(v => ['confirmed', 'edited'].includes(d[v.id])).length, rejected: vs.filter(v => d[v.id] === 'rejected').length,
       pending: vs.filter(v => !d[v.id] && v.status !== 'grey').length, none: vs.filter(v => !d[v.id] && v.status === 'grey').length,
@@ -90,13 +93,13 @@ export function mountExtractorPanel(root, cfg) {
   }
   function interviewItems() {
     const done = Object.keys(st.decisions).filter(id => st.decisions[id] !== 'rejected');
-    return buildInterview(st.result, cfg.adapter, { confirmedIds: done }).items;
+    return buildInterview(st.result, cfg.adapter, { confirmedIds: done }).items.filter(i => applies(i.variableId));
   }
   function render(focusId) {
     const c = counts(), items = interviewItems(), byVar = Object.fromEntries(items.map(i => [i.variableId, i]));
-    const dims = [...new Set(cfg.adapter.variables.map(v => v.dimension || 'other'))];
+    const dims = [...new Set(cfg.adapter.variables.filter(v => applies(v.id)).map(v => v.dimension || 'other'))];
     const dimLabel = d => cfg.dimensionLabels?.[d] || d.charAt(0).toUpperCase() + d.slice(1);
-    const tables = dims.map(d => `<div class="cmo-xp__wrap"><table class="cmo-xp__table"><caption>${escapeHtml(dimLabel(d))}</caption><thead><tr><th scope="col">Variable</th><th scope="col">Respuesta sugerida</th><th scope="col">Evidencia textual</th><th scope="col">Estado y advertencias</th><th scope="col">Acción</th></tr></thead><tbody>${cfg.adapter.variables.filter(v => (v.dimension || 'other') === d).map(v => rowHtml(st.result.variables[v.id], byVar[v.id])).join('')}</tbody></table></div>`).join('');
+    const tables = dims.map(d => `<div class="cmo-xp__wrap"><table class="cmo-xp__table"><caption>${escapeHtml(dimLabel(d))}</caption><thead><tr><th scope="col">Variable</th><th scope="col">Respuesta sugerida</th><th scope="col">Evidencia textual</th><th scope="col">Estado y advertencias</th><th scope="col">Acción</th></tr></thead><tbody>${cfg.adapter.variables.filter(v => applies(v.id) && (v.dimension || 'other') === d).map(v => rowHtml(st.result.variables[v.id], byVar[v.id])).join('')}</tbody></table></div>`).join('');
     const iv = items.slice(0, 12);
     out.innerHTML = `<div class="cmo-xp__summary"><div><strong>Información identificada en ${c.identified} de ${c.total} variables</strong>: ${c.firm} propuestas explícitas y ${c.review} que requieren revisión; ${c.total - c.identified} sin información (permanecen pendientes).<br><small>Estas cifras describen lo encontrado en el texto, no la exactitud clínica. El texto pegado se ha borrado. Motor: CMO Clinical Extractor ${escapeHtml(EXTRACTOR_VERSION)}.</small></div>
       <div class="cmo-xp__counters"><span>Confirmadas <b>${c.confirmed}</b></span><span>Pendientes de revisión <b>${c.pending}</b></span><span>Descartadas <b>${c.rejected}</b></span><span>Sin información <b>${c.none}</b></span></div>
@@ -114,7 +117,7 @@ export function mountExtractorPanel(root, cfg) {
     }
   }
   const rowControl = id => out.querySelector(`[data-xp-value="${CSS.escape(id)}"]`);
-  const bulkEligible = () => Object.values(st.result.variables).filter(v => {
+  const bulkEligible = () => Object.values(st.result.variables).filter(v => applies(v.id)).filter(v => {
     const sel = rowControl(v.id), cur = cfg.get(v.id) ?? '';
     const val = isFixed(v.id) ? (sel?.textContent ?? '') : sel?.value;
     return v.status === 'green' && v.batchConfirmable && !st.decisions[v.id] && sel && String(val) === proposed(v) && (cur === '' || String(cur) === proposed(v));

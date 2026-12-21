@@ -1,6 +1,8 @@
 # Changelog — CMO Design System
 
 ## 0.4.0 — sin publicar
+- **Panel de extracción:** opción `applies(id)` (opcional): las variables que no aplican al caso actual no se muestran ni cuentan (usada por Coagulopatías según la patología). Sin ella, aplican todas.
+- **Panel de extracción (interfaz):** el foco no cae al `<body>` tras decidir una fila plegada; casilla de revisión de 24 px; `box-sizing` del cuadro de texto.
 - **Negación en enumeraciones:** una coma seguida de preposición de situación («, en|con|bajo|durante|actualmente») reinicia el alcance de la negación («sin inhibidores, en profilaxis» ya no niega «profilaxis»). Cambio solo en el léxico (`AFFIRM_RESTART`); sin cambios de API. Copias fijadas de las 11 herramientas re-sincronizadas (incluye las filas de gepantes del diccionario); todas sus pruebas siguen en verde.
 - **CMO Clinical Extractor 1.0.0** (opt-in; aditivo y compatible con 0.3.0): motor común de extracción asistida de información clínica, local y sin dependencias.
   - `src/cmo-extractor-lexicon.js` (léxico español: negación, incertidumbre, temporalidad, apartados, abreviaturas) · `src/cmo-extractor-core.js` (normalización con posiciones, segmentación, contexto, fechas, estados V/Á/R/G) · `src/cmo-extractor-drugs.js` (principios activos, marcas, asociaciones a dosis fija, pauta; recuentos separados) · `src/cmo-extractor-labs.js` (valor+unidad+fecha, conversión segura, vigencia) · `src/cmo-extractor-interview.js` (entrevista y análisis de incertidumbre con el motor original) · `src/cmo-clinical-extractor.js` (API y contrato de adaptador).
