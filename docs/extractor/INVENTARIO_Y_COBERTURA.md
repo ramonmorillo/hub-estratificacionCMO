@@ -15,7 +15,7 @@ Fuentes: catálogo del hub (`index.html`, 11 herramientas), código de cada repo
 | Oncohematología (`cmoncologia`) | 26 | `src/extractor.js` (141 líneas) | — | **Hecho** (rama `claude/clinical-extractor-pilot`; 36 casos sintéticos, 76/76 pruebas; ver `cmoncologia/docs/EVALUACION_EXTRACTOR.md`) |
 | Coagulopatías (`cmocoagulopatias`) | n/d | `src/domain/hce.ts` (82 líneas) | Regla obligatoria: terapia avanzada → P1; extractor anterior propone «Sí» ante una mera candidatura | **Hecho** (rama `claude/clinical-extractor-pilot`; 36 casos sintéticos, 118/118 pruebas; ver `cmocoagulopatias/docs/EVALUACION_EXTRACTOR.md`) |
 | VHB/VHD (`cmo-vhb-vhd`) | ≈ secciones A–E | `app.js` (≈1091 líneas) | Patrones laxos; reloj en `generatedAt`; «confianza» ficticia | **Hecho** (rama `claude/clinical-extractor-pilot`; 36 casos sintéticos, 49/49 pruebas; ver `cmo-vhb-vhd/docs/EVALUACION_EXTRACTOR.md`) |
-| Enfermedades Raras (`cmoraras`) | 18 | `src/extractor.js` (279 líneas) | Herramienta nueva del hub 1.4.0 | Pendiente |
+| Enfermedades Raras (`cmoraras`) | 18 | `src/extractor.js` (279 líneas) | Herramienta nueva del hub 1.4.0; asignación directa a P1 por situación reproductiva: «Sí» firme solo con embarazo/lactancia o deseo inminente | **Hecho** (rama `claude/clinical-extractor-pilot`; 36 casos sintéticos, 63/63 pruebas; ver `cmoraras/docs/EVALUACION_EXTRACTOR.md`) |
 
 Línea base de pruebas antes de modificar (21-12-2026): hub 24/24; Respiratorio 53/53; VIH 68/68; RCV 22/22; EM 21/21; Inmunomediadas 29/29; Pediatría 38/38; Oncohematología 58/58; VHB/VHD 30/30; Raras 46/46; Migraña 89/89. Coagulopatías 99/99 (tras `npm install`, vitest).
 
