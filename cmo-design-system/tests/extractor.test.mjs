@@ -185,6 +185,21 @@ test('seguridad: HTML en el texto permanece como texto y escapeHtml lo neutraliz
 });
 test('versionado visible', () => { assert.equal(VERSIONS.extractor, '1.0.0'); assert.ok(VERSIONS.core && VERSIONS.lexicon && VERSIONS.drugs && VERSIONS.labs); });
 
+// ── Ajustes del adaptador: indicadores y ganchos ──
+test('indicadores de regla: ignoreNegation, ignoreFamily e ignoreTemporal; un fragmento cuenta una vez por variable', () => {
+  const mk = rules => ({ ...ADAPTER, variables: [{ id: 'v', label: 'v', dimension: 'x', resolution: 'extractable', rules }] });
+  const go = (rules, txt) => extract(txt, mk(rules), { referenceDate: '2026-12-21' }).variables.v;
+  assert.equal(go([{ id: 'a', re: /\bmala adherencia\b/, value: 'yes', ignoreNegation: true }], 'No hay mala adherencia.').value, 'yes');
+  assert.equal(go([{ id: 'a', re: /\bedad\s+(\d+)/, numeric: { group: 1 }, ignoreFamily: true }], 'AF: madre con edad 80.').value, 80);
+  assert.equal(go([{ id: 'a', re: /\bexfumador\b/, value: 'no', ignoreTemporal: true }], 'Exfumador desde hace años; antecedente de tabaquismo.').value, 'no');
+  const two = go([{ id: 'first', re: /\bno fumador\b/, value: 'no', ignoreContext: true }, { id: 'second', re: /\bfumador\b/, value: 'yes' }], 'No fumador.');
+  assert.equal(two.value, 'no'); assert.equal(two.proposals.length, 1, 'el segundo patrón no reutiliza el mismo fragmento');
+});
+test('ganchos context y derive del adaptador', () => {
+  const a = { ...ADAPTER, context: (doc, o, h) => ({ marker: typeof h.contextOf }), derive: ({ opts }, api) => [api.derived('social', { rule: 'regla-modelo', evidence: { text: 't', matched: 't', start: 0, end: 1 }, value: opts.marker === 'function' ? 'yes' : 'no', derived: false })] };
+  const r = extract('Paciente.', a, {}); assert.equal(r.variables.social.value, 'yes'); assert.equal(r.variables.social.status, 'amber', 'variable manual: orientativa, nunca confirmable en lote');
+});
+
 // ── Fármacos ──
 const meds = txt => extractMedications(prepare(txt));
 test('fármacos: principios activos, marcas, asociaciones a dosis fija y recuentos separados', () => {

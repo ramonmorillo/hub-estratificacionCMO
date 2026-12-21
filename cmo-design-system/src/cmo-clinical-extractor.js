@@ -90,7 +90,7 @@ function decide(rule, hit, ctx, doc, opts) {
 
 /** Aplica las reglas de una variable sobre el documento. Devuelve propuestas (firmes, de revisión y excluidas). */
 function runRules(doc, variable, allSpans, opts) {
-  const out = [];
+  const out = []; const taken = []; // un fragmento solo cuenta una vez por variable (la primera regla en orden tiene prioridad)
   for (const rule of variable.rules || []) {
     const hits = [];
     if (typeof rule.find === 'function') { for (const h of rule.find(doc, { ...opts, drugs: opts._meds, labs: opts._labs }) || []) hits.push(h); }
@@ -100,12 +100,13 @@ function runRules(doc, variable, allSpans, opts) {
         if (m[0] === '') continue;
         let value = rule.value;
         if (rule.reviewOnly && value === undefined) value = { review: true, value: null, reason: rule.description || 'Requiere revisión profesional.' };
-        if (typeof value === 'function') { value = value(m, doc); if (value === undefined) continue; }
+        if (typeof value === 'function') { value = value(m, doc, opts); if (value === undefined) continue; }
         else if (rule.numeric) { const n = m[rule.numeric.group ?? 1]; const num = Number(String(n).replace(',', '.')); if (!Number.isFinite(num)) continue; const pl = rule.numeric.plausible; value = pl && (num < pl[0] || num > pl[1]) ? { review: true, value: null, reason: `Valor fuera del rango plausible (${pl[0]}–${pl[1]}): ${num}`, codes: ['X1'] } : (rule.numeric.toValue ? rule.numeric.toValue(num, m, doc) : num); }
         hits.push({ start: m.index, end: m.index + m[0].length, value, match: m[0] });
       }
     }
     for (const h of hits) {
+      if (taken.some(([a, b]) => h.start < b && h.end > a)) continue;
       const sent = doc.sentenceAt(h.start); const sentText = doc.t.slice(sent.start, sent.end);
       if (rule.exclude && rule.exclude.test(sentText)) continue;
       if (rule.requires && !rule.requires.test(sentText)) continue;
@@ -114,6 +115,10 @@ function runRules(doc, variable, allSpans, opts) {
       const blockers = allSpans.filter(s => !(s.start === h.start && s.end === h.end));
       const ctx = contextOf(doc, h.start, h.end, { blockers, referenceDate: opts.referenceDate });
       if (rule.ignoreContext) { ctx.negated = false; ctx.uncertain = false; }
+      if (rule.ignoreNegation) ctx.negated = false;
+      if (rule.ignoreFamily) ctx.family = false;
+      if (rule.ignoreTemporal) { ctx.historical = ctx.resolved = ctx.suspended = ctx.planned = false; }
+      taken.push([h.start, h.end]);
       const [rs] = doc.toRaw(h.start, h.end);
       const p = decide(rule, { ...h, section: ctx.section, rawStart: rs }, ctx, doc, opts);
       if (p) out.push(p);
@@ -141,6 +146,7 @@ export function extract(text, adapter, opts = {}) {
   const meds = extractMedications(doc, { referenceDate: o.referenceDate });
   const labs = extractLabs(doc, { referenceDate: o.referenceDate, maxAgeMonths: adapter.labMaxAgeMonths || {} });
   o._meds = meds; o._labs = labs;
+  if (adapter.context) Object.assign(o, adapter.context(doc, o, { contextOf, meds, labs }) || {});
 
   // Posiciones de todas las menciones conocidas (limitan el alcance de cues locales).
   const allSpans = [...meds.entries.map(e => ({ start: e.start, end: e.end }))];
@@ -151,7 +157,7 @@ export function extract(text, adapter, opts = {}) {
 
   const api = { makeProposal, evalWindow, doc, referenceDate: o.referenceDate,
     derived: (variableId, p) => ({ variableId, proposal: makeProposal({ rule: p.rule, ruleDescription: p.ruleDescription || null, evidence: p.evidence, supporting: p.supporting || [], date: p.date || null, negation: { status: 'none', trigger: null }, temporality: p.temporality || 'active', value: p.value, review: !!p.review, reason: p.reason || null, excluded: p.excluded, cues: [], codes: [...(p.codes || ['E1']), ...(p.derived === false ? [] : ['D1'])] }) }) };
-  for (const fn of [adapter.fromMeds && (() => adapter.fromMeds(meds, api)), adapter.fromLabs && (() => adapter.fromLabs(labs, api))]) {
+  for (const fn of [adapter.fromMeds && (() => adapter.fromMeds(meds, api, o)), adapter.fromLabs && (() => adapter.fromLabs(labs, api, o)), adapter.derive && (() => adapter.derive({ doc, meds, labs, opts: o }, api))]) {
     if (!fn) continue; for (const d of fn() || []) { if (!proposalsByVar.has(d.variableId)) throw new Error(`Adaptador: variable desconocida «${d.variableId}»`); proposalsByVar.get(d.variableId).push(d.proposal); }
   }
 
