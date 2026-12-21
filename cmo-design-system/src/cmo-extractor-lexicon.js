@@ -20,8 +20,9 @@ export const NEG_POST = /^\s*(?::|-|\()?\s*(?:descartad[oa]s?|negativ[oa]s?|ause
 export const NO_INFO = /\b(no\s+consta(?:n)?|no\s+se\s+dispone\s+de|sin\s+datos(?:\s+de)?|desconoce(?:mos)?|se\s+desconoce|no\s+(?:se\s+)?ha\s+(?:podido|sido)\s+(?:valorar|evaluar|determinar|registrar)|no\s+valorad[oa]|no\s+evaluad[oa]|no\s+disponible|pendiente\s+de\s+(?:valorar|valoracion|completar|determinar|recoger|registrar)|sin\s+informacion|no\s+aportad[oa])\b/;
 // Terminadores del alcance de una negación (conjunciones adversativas, puntuación fuerte).
 export const NEG_TERMINATOR = /\b(pero|aunque|sin embargo|no obstante|excepto|salvo|si bien|mientras que|mientras|ademas|asimismo|por el contrario|en cambio|sin que|aunque si)\b|[.;:\n]/;
-// Reinicio afirmativo dentro de una enumeración («… ni dislipemia, aunque SÍ diabetes»; «sin HTA y toma metformina»).
-export const AFFIRM_RESTART = /(?:^|[^a-z])(si|presenta(?:n)?|refiere|tiene(?:n)?|padece(?:n)?|toma(?:n)?|fuma|consume|bebe|precisa|requiere|recibe|diagnosticad[oa]\s+de|antecedentes?\s+de|con\s+diagnostico|en\s+tratamiento|asocia|desarrolla|ingresa|ingreso)(?![a-z])/;
+// Reinicio afirmativo dentro de una enumeración («… ni dislipemia, aunque SÍ diabetes»; «sin HTA y toma metformina»; «sin inhibidores, en profilaxis»:
+// una coma seguida de preposición de situación abre un segmento nuevo, no continúa la negación).
+export const AFFIRM_RESTART = /(?:^|[^a-z])(si|presenta(?:n)?|refiere|tiene(?:n)?|padece(?:n)?|toma(?:n)?|fuma|consume|bebe|precisa|requiere|recibe|diagnosticad[oa]\s+de|antecedentes?\s+de|con\s+diagnostico|en\s+tratamiento|asocia|desarrolla|ingresa|ingreso)(?![a-z])|,\s*(?:en|con|bajo|durante|actualmente)\s/;
 
 // ───────────────────────── Incertidumbre ─────────────────────────
 export const UNCERTAIN = /\b(sospecha(?:s|mos)?(?:\s+de)?|se\s+sospecha|posible(?:mente)?|probable(?:mente)?|compatible\s+con|sugerente\s+de|dudos[oa]|a\s+descartar|por\s+descartar|descartar|no\s+(?:se\s+)?(?:puede|pudo)\s+descartar(?:se)?|sin\s+descartar|en\s+estudio|en\s+(?:proceso\s+de\s+)?(?:diagnostico|filiacion)|pendiente\s+de\s+(?:confirmar|confirmacion|estudio|diagnostico|biopsia|resultados?)|diagnostico\s+diferencial|valorar\s+si|ante\s+la\s+duda|presunt[oa]|aparente(?:mente)?|podria\s+(?:ser|tratarse)|parece\s+(?:ser|tratarse))\b/;

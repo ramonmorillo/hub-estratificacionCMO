@@ -101,6 +101,12 @@ test('negación con enumeración larga: «No presenta HTA, diabetes ni dislipemi
   const r = run('No presenta HTA, diabetes ni dislipemia.');
   for (const id of ['hypertension', 'diabetes', 'dyslipidemia']) assert.equal(val(r, id).value, 'no', id);
 });
+test('negación: una coma + preposición de situación abre segmento nuevo («sin HTA, con diabetes»)', () => {
+  const r = run('Sin HTA, con diabetes.');
+  assert.equal(val(r, 'hypertension').value, 'no'); assert.equal(val(r, 'diabetes').value, 'yes');
+  const r2 = run('Sin HTA, diabetes ni dislipemia.');
+  for (const id of ['hypertension', 'diabetes', 'dyslipidemia']) assert.equal(val(r2, id).value, 'no', id);
+});
 test('el alcance de la negación no cruza frases ni «pero»', () => {
   assert.equal(val(run('No fuma. Tiene diabetes.'), 'diabetes').value, 'yes');
   assert.equal(val(run('No presenta HTA pero tiene diabetes tipo 2.'), 'diabetes').value, 'yes');
