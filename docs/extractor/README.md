@@ -28,4 +28,4 @@ Verde ✔ (explícito y consistente) · Ámbar ⚠ (probable/derivado/con revisi
 Procesamiento 100 % local; sin red, sin IA, sin telemetría de contenido, sin almacenamiento persistente del texto, sin `console.*` ni `eval`, sin `new Date()`/`Date.now` (la fecha de referencia la aporta el llamador), sin datos clínicos en URL, sin dependencias remotas; tope de 250 000 caracteres; la interfaz debe construir el DOM con `textContent` (o `escapeHtml`). El texto se descarta al reiniciar la sesión. **Usar únicamente información desidentificada**; no se han usado historias reales en el desarrollo.
 
 ## Estado por herramienta (a 21-12-2026)
-Ver `INVENTARIO_Y_COBERTURA.md`. **Solo Respiratorio dispone de adaptador v3** (rama `claude/clinical-extractor-pilot`, sin fusionar ni publicar).
+Ver `INVENTARIO_Y_COBERTURA.md`. **Respiratorio y Riesgo Cardiovascular disponen de adaptador** (rama `claude/clinical-extractor-pilot`, sin fusionar ni publicar).
